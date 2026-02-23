@@ -1,0 +1,485 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{hyperref}
+
+\geometry{a4paper, margin=2.5cm}
+
+% Configuración para tildes y caracteres especiales en listings
+\lstset{
+    language=bash,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+    breaklines=true,
+    showstringspaces=false,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny,
+    backgroundcolor=\color{gray!10},
+    extendedchars=true,         % Permite caracteres extendidos
+    literate=                    % Soporte para caracteres acentuados
+        {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+        {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+        {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {Ü}{{\"U}}1
+}
+
+\title{\textbf{Guía Maestra de Administración y Scripting en Linux}}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section*{Objetivo}
+Desarrollar un manual técnico integral que sirva como bitácora de aprendizaje y consulta rápida sobre el uso de la terminal, gestión de archivos y automatización mediante Shell Scripting.
+
+\section{Comandos Básicos (Navegación y Archivos)}
+
+\subsection{Gestión de directorios}
+
+\subsubsection{ls}
+Lista el contenido de un directorio.
+\begin{lstlisting}
+# Listar archivos en formato largo
+ls -l
+
+# Listar archivos incluyendo ocultos
+ls -a
+\end{lstlisting}
+
+\subsubsection{cd}
+Cambia el directorio actual.
+\begin{lstlisting}
+# Ir al directorio /home/usuario
+cd /home/usuario
+
+# Ir al directorio anterior
+cd -
+\end{lstlisting}
+
+\subsubsection{mkdir}
+Crea nuevos directorios.
+\begin{lstlisting}
+# Crear un directorio llamado 'proyectos'
+mkdir proyectos
+
+# Crear directorios anidados (con padres intermedios)
+mkdir -p documentos/2025/informes
+\end{lstlisting}
+
+\subsubsection{pwd}
+Muestra la ruta del directorio actual.
+\begin{lstlisting}
+# Mostrar directorio actual
+pwd
+
+# Útil en scripts para conocer la ruta de trabajo
+echo "Estoy en: $(pwd)"
+\end{lstlisting}
+
+\subsection{Manipulación de archivos}
+
+\subsubsection{cp}
+Copia archivos o directorios.
+\begin{lstlisting}
+# Copiar archivo1.txt a archivo2.txt
+cp archivo1.txt archivo2.txt
+
+# Copiar directorio completo recursivamente
+cp -r carpeta1/ carpeta2/
+\end{lstlisting}
+
+\subsubsection{mv}
+Mueve o renombra archivos.
+\begin{lstlisting}
+# Renombrar archivo
+mv viejo.txt nuevo.txt
+
+# Mover archivo a otro directorio
+mv documento.pdf ../backup/
+\end{lstlisting}
+
+\subsubsection{rm}
+Elimina archivos o directorios.
+\begin{lstlisting}
+# Eliminar archivo
+rm archivo.tmp
+
+# Eliminar directorio no vacío recursivamente
+rm -rf carpeta_antigua/
+\end{lstlisting}
+
+\subsubsection{touch}
+Crea archivos vacíos o actualiza marcas de tiempo.
+\begin{lstlisting}
+# Crear nuevo archivo vacío
+touch README.md
+
+# Actualizar timestamp de archivo existente
+touch -m archivo.txt
+\end{lstlisting}
+
+\subsubsection{cat}
+Muestra el contenido de archivos o concatena.
+\begin{lstlisting}
+# Ver contenido de un archivo
+cat config.txt
+
+# Concatenar varios archivos en uno nuevo
+cat parte1.txt parte2.txt > completo.txt
+\end{lstlisting}
+
+\subsection{Ayuda y manuales}
+
+\subsubsection{man}
+Muestra el manual de un comando.
+\begin{lstlisting}
+# Ver manual del comando ls
+man ls
+
+# Buscar en manuales por palabra clave
+man -k "copy files"
+\end{lstlisting}
+
+\subsubsection{help}
+Muestra ayuda para comandos internos del shell.
+\begin{lstlisting}
+# Ayuda del comando cd
+help cd
+
+# Ayuda general del shell
+help
+\end{lstlisting}
+
+\section{Comandos Avanzados (Sistema y Filtros)}
+
+\subsection{Permisos y dueños}
+
+\subsubsection{chmod}
+Cambia los permisos de archivos.
+\begin{lstlisting}
+# Dar permiso de ejecución al propietario (notación octal)
+chmod 755 script.sh
+
+# Añadir permiso de lectura para todos (notación simbólica)
+chmod +r documento.txt
+\end{lstlisting}
+
+\subsubsection{chown}
+Cambia el propietario y grupo de archivos.
+\begin{lstlisting}
+# Cambiar propietario a 'usuario' y grupo a 'grupo'
+chown usuario:grupo archivo.txt
+
+# Cambiar propietario recursivamente en un directorio
+chown -R www-data:www-data /var/www/
+\end{lstlisting}
+
+\subsection{Filtros y tuberías}
+
+\subsubsection{grep}
+Busca patrones en archivos.
+\begin{lstlisting}
+# Buscar 'error' en un archivo de log
+grep "error" sistema.log
+
+# Búsqueda recursiva e insensible a mayúsculas
+grep -ri "configuración" /etc/
+\end{lstlisting}
+
+\subsubsection{find}
+Busca archivos en el sistema.
+\begin{lstlisting}
+# Buscar archivos .conf en /etc
+find /etc -name "*.conf"
+
+# Buscar archivos modificados hace menos de 7 días
+find . -mtime -7
+\end{lstlisting}
+
+\subsubsection{head}
+Muestra las primeras líneas.
+\begin{lstlisting}
+# Mostrar primeras 10 líneas
+head datos.csv
+
+# Mostrar primeras 20 líneas
+head -n 20 datos.csv
+\end{lstlisting}
+
+\subsubsection{tail}
+Muestra las últimas líneas.
+\begin{lstlisting}
+# Mostrar últimas 10 líneas
+tail errores.log
+
+# Seguir nuevas líneas en tiempo real
+tail -f -n 20 sistema.log
+\end{lstlisting}
+
+\subsubsection{sort}
+Ordena líneas de texto.
+\begin{lstlisting}
+# Ordenar alfabéticamente
+sort nombres.txt
+
+# Ordenar numéricamente y guardar resultado
+sort -n -o ordenado.txt numeros.txt
+\end{lstlisting}
+
+\subsubsection{wc}
+Cuenta líneas, palabras y caracteres.
+\begin{lstlisting}
+# Contar líneas, palabras y caracteres
+wc documento.txt
+
+# Solo contar líneas
+wc -l script.sh
+\end{lstlisting}
+
+\subsection{Procesos y red}
+
+\subsubsection{top}
+Muestra procesos en tiempo real.
+\begin{lstlisting}
+# Ejecutar monitor interactivo
+top
+
+# Ejecutar en modo batch una vez
+top -b -n 1 > snapshot.txt
+\end{lstlisting}
+
+\subsubsection{ps}
+Muestra información de procesos.
+\begin{lstlisting}
+# Ver procesos del usuario actual
+ps
+
+# Ver todos los procesos con detalles completos
+ps aux
+\end{lstlisting}
+
+\subsubsection{kill}
+Envía señales a procesos.
+\begin{lstlisting}
+# Terminar proceso por PID (señal 15)
+kill 1234
+
+# Forzar terminación (señal 9)
+kill -9 1234
+\end{lstlisting}
+
+\section{Programación Shell (Bash Scripting)}
+
+\subsection{Estructura de un script}
+Todo script bash debe comenzar con el shebang que indica el intérprete.
+\begin{lstlisting}
+#!/bin/bash
+# Esto es un comentario
+echo "Hola, mundo"
+\end{lstlisting}
+
+\subsection{Uso de variables y paso de argumentos}
+\begin{lstlisting}
+#!/bin/bash
+# Variables
+nombre="Carlos"
+echo "Hola, $nombre"
+
+# Argumentos: $1, $2, ..., $@
+echo "Primer argumento: $1"
+echo "Todos los argumentos: $@"
+echo "Número de argumentos: $#"
+\end{lstlisting}
+
+\subsection{Estructuras de control}
+
+\subsubsection{if-else}
+\begin{lstlisting}
+#!/bin/bash
+if [ -f "$1" ]; then
+    echo "$1 existe y es un archivo regular"
+else
+    echo "$1 no existe o no es un archivo regular"
+fi
+\end{lstlisting}
+
+\subsubsection{for}
+\begin{lstlisting}
+#!/bin/bash
+# Iterar sobre una lista
+for i in 1 2 3 4 5; do
+    echo "Número: $i"
+done
+
+# Iterar sobre archivos
+for archivo in *.txt; do
+    echo "Procesando $archivo"
+done
+\end{lstlisting}
+
+\subsubsection{while}
+\begin{lstlisting}
+#!/bin/bash
+# Leer archivo línea por línea
+while IFS= read -r linea; do
+    echo "Línea: $linea"
+done < entrada.txt
+
+# Contador
+contador=1
+while [ $contador -le 5 ]; do
+    echo "Vuelta $contador"
+    ((contador++))
+done
+\end{lstlisting}
+
+\subsection{Ejemplo: Script de backup automatizado}
+\begin{lstlisting}
+#!/bin/bash
+# Script: backup.sh
+# Descripción: Realiza copia de seguridad de un directorio
+
+# Configuración
+ORIGEN="$1"
+DESTINO="$2"
+FECHA=$(date +%Y%m%d_%H%M%S)
+NOMBRE_BACKUP="backup_$(basename "$ORIGEN")_$FECHA.tar.gz"
+
+# Verificar argumentos
+if [ $# -ne 2 ]; then
+    echo "Uso: $0 <directorio_origen> <directorio_destino>"
+    exit 1
+fi
+
+# Verificar que el origen existe
+if [ ! -d "$ORIGEN" ]; then
+    echo "Error: El directorio origen $ORIGEN no existe"
+    exit 1
+fi
+
+# Crear backup
+echo "Creando backup de $ORIGEN..."
+tar -czf "$DESTINO/$NOMBRE_BACKUP" -C "$(dirname "$ORIGEN")" "$(basename "$ORIGEN")"
+
+# Verificar resultado
+if [ $? -eq 0 ]; then
+    echo "Backup completado: $DESTINO/$NOMBRE_BACKUP"
+else
+    echo "Error durante la creación del backup"
+    exit 1
+fi
+\end{lstlisting}
+
+\section{Guía de Diagnóstico (Errores Comunes)}
+
+\subsection{Permission denied}
+\textbf{Identificación:} Aparece al intentar ejecutar un archivo sin permisos adecuados o acceder a un directorio restringido.
+
+\textbf{Solución:}
+\begin{itemize}
+    \item Usar \texttt{sudo} para ejecutar con privilegios elevados (si es seguro).
+    \item Cambiar permisos con \texttt{chmod +x archivo} para dar ejecución.
+    \item Verificar propietario con \texttt{chown usuario:grupo archivo}.
+\end{itemize}
+\begin{lstlisting}
+# Ejemplo de solución
+sudo chmod +x script.sh
+./script.sh
+\end{lstlisting}
+
+\subsection{Command not found}
+\textbf{Identificación:} El shell no encuentra el comando especificado.
+
+\textbf{Posibles causas y soluciones:}
+\begin{itemize}
+    \item Error tipográfico: revisar escritura.
+    \item El comando no está instalado: instalarlo con gestor de paquetes.
+    \item El comando no está en el PATH: usar ruta completa o agregar directorio al PATH.
+\end{itemize}
+\begin{lstlisting}
+# Verificar PATH
+echo $PATH
+# Ejecutar con ruta completa
+/usr/bin/mi_comando
+# Agregar directorio al PATH temporalmente
+export PATH=$PATH:/ruta/al/comando
+\end{lstlisting}
+
+\subsection{No such file or directory}
+\textbf{Identificación:} El sistema no encuentra el archivo o directorio referenciado.
+
+\textbf{Solución:}
+\begin{itemize}
+    \item Verificar si la ruta es relativa o absoluta.
+    \item Usar \texttt{pwd} para confirmar ubicación actual.
+    \item Usar \texttt{ls} para listar y confirmar nombres exactos.
+\end{itemize}
+\begin{lstlisting}
+# Verificar existencia
+ls -la /ruta/sospechosa
+# Usar rutas absolutas para evitar ambigüedad
+cat /home/usuario/documentos/archivo.txt
+\end{lstlisting}
+
+\subsection{Directory not empty}
+\textbf{Identificación:} Ocurre al intentar eliminar un directorio que contiene archivos.
+
+\textbf{Solución:}
+\begin{itemize}
+    \item Usar opción recursiva: \texttt{rm -rf directorio/}
+    \item Vaciar manualmente antes de eliminar.
+\end{itemize}
+\begin{lstlisting}
+# Eliminar directorio con contenido
+rm -rf directorio/
+# Alternativa: vaciar y luego eliminar
+find directorio/ -type f -delete
+rmdir directorio/
+\end{lstlisting}
+
+\subsection{Archivo o directorio ya existe}
+\textbf{Identificación:} Al intentar crear un enlace o mover archivo, el destino ya existe.
+
+\textbf{Solución:}
+\begin{itemize}
+    \item Decidir si sobrescribir (opción \texttt{-f}) o renombrar.
+    \item Verificar con \texttt{-f} para forzar (con precaución).
+\end{itemize}
+\begin{lstlisting}
+# Mover sobrescribiendo si existe
+mv -f origen destino
+# Preguntar antes de sobrescribir (alias interactivo)
+mv -i origen destino
+\end{lstlisting}
+
+\section{Anexo de Transparencia IA}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|m{3cm}|m{5cm}|m{5cm}|}
+\hline
+\textbf{IA utilizada} & \textbf{Prompt exacto enviado} & \textbf{Parte generada o corregida} \\
+\hline
+DeepSeek (DeepSeek-V3) & "Crea un archivo .tex que siga las instrucciones del documento adjunto solo hasta el apartado de registro de errores. Sigue al pie de la letra las instrucciones y detalles que indica en el documento. Revisa el código antes de enviar el resultado. También elabora esta tabla que indica el documento 'Anexo de Transparencia IA'." & Estructura completa del documento \LaTeX, contenido de secciones I a IV, ejemplos de comandos, script de backup, tabla de transparencia. \\
+\hline
+DeepSeek (DeepSeek-V3) & "ahora aumenta al archivo que hiciste un paquete para que se pueda escribir directamente tildes en las palabras" & Configuración adicional en \texttt{lstset} con la opción \texttt{literate} para soporte de caracteres acentuados en bloques de código. \\
+\hline
+DeepSeek (DeepSeek-V3) & "ahora cambia el modelo de gpt 4 por el modelo de ia que usas" & Actualización de la tabla de transparencia para reflejar el modelo DeepSeek-V3 en lugar de ChatGPT-4. \\
+\hline
+\end{tabular}
+\caption{Declaración de uso de herramientas de IA}
+\end{table}
+
+\end{document}
